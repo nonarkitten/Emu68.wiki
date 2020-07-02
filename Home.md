@@ -9,6 +9,12 @@ Welcome to the Emu68 wiki!
 5. Insert the microSD and power on the BBB while pressing the BOOT button -- this will force the system to boot from the SD and not the internal eMMC (this might not be necessary on newer systems)
 6. Log in with the default debian:temppwd account
 7. Reenable root because typing sudo a hundred times a day is a PITA
+ - type sudo passwd root and enter a password
+ - ppen /etc/ssh/sshd_config and change the following line:
+    from: PermitRootLogin without-password
+    to: PermitRootLogin yes
+ - restart your SSH server /etc/init.d/ssh restart
+ - this allows you to use WinSCP to navigate and edit files
 8. Expand the file-system using sudo /opt/scripts/tools/grow_partition.sh
 9. Reboot and log in as root
 10. git clone https://github.com/nonarkitten/Emu68.git
